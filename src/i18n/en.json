@@ -7,7 +7,7 @@
     "contact": "Contact"
   },
   "hero": {
-    "role": ".NET · Backend · Cloud · AI",
+    "role": ".NET, Backend, Cloud, AI",
     "tagline": "I build backends and integrations that solve a specific business problem. From architecture to production deployment.",
     "location": "Katowice area, PL",
     "yearsExp": {
@@ -15,7 +15,22 @@
       "other": "{n} years of experience"
     },
     "ctaContact": "Let's talk",
-    "ctaLinkedin": "LinkedIn"
+    "ctaLinkedin": "LinkedIn",
+    "specialtyLabel": "Specialty",
+    "experienceLabel": "Experience",
+    "locationLabel": "Location",
+    "years": {
+      "one": "{n} year",
+      "other": "{n} years"
+    },
+    "sceneAlt": "System diagram: app, API, queue, language model and database",
+    "labels": {
+      "app": "App",
+      "api": ".NET API",
+      "queue": "Queue",
+      "model": "Language model",
+      "database": "Database"
+    }
   },
   "about": {
     "title": "About",
@@ -60,6 +75,11 @@
         "title": "Deploy",
         "description": "Code shipped to production, documentation, handoff to your team. Post-launch support per agreement."
       }
+    },
+    "dimensions": {
+      "scope": "Scope",
+      "schedule": "Timeline",
+      "cost": "Cost"
     }
   },
   "stack": {
@@ -78,10 +98,13 @@
   "contact": {
     "title": "Contact",
     "lead": "Describe the project. I'll reply within 24 h.",
-    "cta": "Send email",
     "email": "Email",
     "linkedin": "LinkedIn",
-    "github": "GitHub"
+    "github": "GitHub",
+    "drawnBy": "Drawn by",
+    "qrHint": "Scan with your phone to save my contact.",
+    "qrAlt": "QR code with my contact card",
+    "download": "Download contact card"
   },
   "footer": {
     "rights": "All rights reserved.",

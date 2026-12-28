@@ -1,93 +1,59 @@
-.stack {
-  border-top: 1px solid var(--border);
+.stack.stack {
+  padding-bottom: clamp(100px, 10vw, 150px);
 }
 
-.inner {
+.columns {
+  --row-height: 150px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+
+.row {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  justify-content: center;
+  height: var(--row-height);
+  padding: 0 1.125rem;
+  border-top: 1px solid var(--rule);
+  transition: background 0.25s;
 }
 
-.title {
-  font-size: 0.9rem;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  color: var(--accent);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.row:last-child {
+  border-bottom: 1px solid var(--rule);
 }
 
-.title::before {
-  content: '// ';
-  opacity: 0.5;
+.active {
+  background: var(--hover);
 }
 
-.lead {
-  font-size: 1.05rem;
-  color: var(--text-muted);
-  max-width: 40rem;
-  margin-top: -1rem;
+.items {
+  margin-top: 0.25rem;
+  color: var(--text-soft);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1rem;
+.items li {
+  display: inline;
 }
 
-.card {
-  padding: 1.25rem 1.35rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg-card);
-  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+.items li:not(:last-child)::after {
+  content: ', ';
 }
 
-.card:hover {
-  border-color: var(--accent-edge);
-  transform: translateY(-2px);
-  background: color-mix(in oklch, var(--bg-card) 85%, var(--accent-soft));
+.items abbr {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.25em;
+  cursor: help;
 }
 
-.cardHeader {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 1rem;
-  color: var(--accent);
-}
+@media (max-width: 860px) {
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 1.875rem;
+  }
 
-.cardHeader h3 {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text);
-  letter-spacing: -0.01em;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.65rem;
-  font-size: 0.82rem;
-  font-family: var(--font-mono);
-  color: var(--text-muted);
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-}
-
-.chipMark {
-  font-size: 0.68rem;
-  color: var(--text-dim);
-  background: color-mix(in oklch, var(--bg) 60%, transparent);
-  padding: 0.05rem 0.3rem;
-  border-radius: 3px;
-  border: 1px solid var(--border);
+  .row {
+    height: auto;
+    padding: 1rem 0;
+  }
 }

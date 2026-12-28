@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#0d1117"/>
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
-        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif"
-        font-weight="700" font-size="17" fill="#5eb7d6">MC</text>
+  <rect width="32" height="32" fill="#183bb0"/>
+  <g stroke="#0a2a86" stroke-width="1.2" stroke-linejoin="round">
+    <path fill="#ffe58a" d="m16 4 10.4 6L16 16 5.6 10z"/>
+    <path fill="#ffd23f" d="M5.6 10 16 16v12L5.6 22z"/>
+    <path fill="#e3a90c" d="M26.4 10 16 16v12l10.4-6z"/>
+  </g>
 </svg>

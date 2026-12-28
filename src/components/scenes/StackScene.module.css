@@ -1,0 +1,25 @@
+.wrap {
+  --spread: 1;
+}
+
+.scene {
+  width: 100%;
+  height: calc(var(--row-height) * 5);
+}
+
+/* 181 puts the middle layer on the middle row: 300 minus half the slab's height on screen. */
+.layer {
+  transform: translateY(calc((181 + var(--row) * 150 * var(--spread)) * 1px));
+}
+
+.active .slab {
+  --face-top: var(--face-active);
+}
+
+@media (max-width: 860px) {
+  .scene {
+    height: auto;
+    max-height: 80svh;
+    margin: 1.875rem 0 2.75rem;
+  }
+}

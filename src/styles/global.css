@@ -1,30 +1,41 @@
+@font-face {
+  font-family: Saira;
+  src: url('../assets/fonts/saira-subset.woff2') format('woff2');
+  font-weight: 200 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
 :root {
-  --hue: 200;
+  --hue: 265;
 
-  --bg: oklch(14% 0.008 var(--hue));
-  --bg-alt: oklch(17% 0.012 var(--hue));
-  --bg-elev: oklch(21% 0.015 var(--hue));
-  --bg-card: oklch(19% 0.012 var(--hue) / 0.7);
-  --border: oklch(28% 0.015 var(--hue));
-  --border-strong: oklch(36% 0.02 var(--hue));
+  /* Lightness is fixed, so contrast holds for any hue set in config.json. */
+  --sheet: oklch(42% 0.19 var(--hue));
+  --paper: oklch(97% 0.012 var(--hue));
+  --ink: oklch(34% 0.17 var(--hue));
 
-  --text: oklch(96% 0.006 var(--hue));
-  --text-muted: oklch(72% 0.012 var(--hue));
-  --text-dim: oklch(52% 0.01 var(--hue));
+  --face-top: oklch(52% 0.165 var(--hue));
+  --face-left: oklch(45.5% 0.185 var(--hue));
+  --face-right: oklch(37% 0.165 var(--hue));
+  --face-active: oklch(66% 0.13 var(--hue));
 
-  --accent: oklch(74% 0.13 var(--hue));
-  --accent-hover: oklch(80% 0.14 var(--hue));
-  --accent-soft: color-mix(in oklch, var(--accent) 14%, transparent);
-  --accent-edge: color-mix(in oklch, var(--accent) 45%, transparent);
+  /* Yellow marks what Michael builds and data in motion. */
+  --accent: #ffd23f;
+  --accent-top: #ffe58a;
+  --accent-right: #e3a90c;
 
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Consolas, monospace;
+  --text: var(--paper);
+  --text-soft: oklch(88% 0.045 var(--hue));
+  --rule: oklch(97% 0.012 var(--hue) / 0.45);
+  --grid-line: oklch(97% 0.012 var(--hue) / 0.045);
+  --hover: oklch(97% 0.012 var(--hue) / 0.1);
 
-  --max-w: 64rem;
-  --radius-sm: 0.5rem;
-  --radius: 0.875rem;
-  --radius-lg: 1.25rem;
-  --radius-full: 999px;
+  --nav-height: 4rem;
+  --frame: 22px;
+  --gutter: clamp(28px, 5vw, 84px);
+  /* From the frame line to the text, and back out to the frame line. */
+  --inset: calc(var(--gutter) - var(--frame));
+  --bleed: calc(var(--frame) - var(--gutter));
 
   color-scheme: dark;
 }
@@ -35,44 +46,46 @@
   box-sizing: border-box;
 }
 
-html,
-body {
+* {
   margin: 0;
   padding: 0;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: var(--nav-height);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   min-height: 100vh;
-  font-family: var(--font-sans);
-  font-size: 16px;
+  font-family: Saira, 'Arial Narrow', system-ui, sans-serif;
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
   line-height: 1.6;
   color: var(--text);
-  background: var(--bg);
-  background-image:
-    radial-gradient(ellipse 75% 55% at 50% -5%, var(--accent-soft) 0%, transparent 55%),
-    linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 100%);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  overflow-x: hidden;
+  background: var(--sheet);
+  overflow-x: clip;
 }
 
 h1,
-h2,
-h3,
-h4,
-p,
-ul,
-ol {
-  margin: 0;
-  padding: 0;
+h2 {
+  font-weight: 200;
+  font-stretch: 75%;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(3.5rem, 8.4vw, 8.5rem);
+}
+
+h3 {
+  font-size: clamp(1.4375rem, 1.9vw, 1.8125rem);
+  font-weight: 500;
+  line-height: 1.2;
 }
 
 ul,
@@ -91,54 +104,138 @@ button {
   background: none;
   border: none;
   cursor: pointer;
-  padding: 0;
-}
-
-img {
-  display: block;
-  max-width: 100%;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 3px;
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
 }
 
 ::selection {
-  background: color-mix(in oklch, var(--accent) 35%, transparent);
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* A drawing sheet: faint grid, frame lines on both sides, ticks every 120px. */
+.sheet {
+  position: relative;
   color: var(--text);
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--sheet);
 }
 
-main {
-  max-width: var(--max-w);
-  margin: 0 auto;
+.sheet::before,
+.sheet::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  pointer-events: none;
+  background: repeating-linear-gradient(currentColor 0 2px, transparent 2px 120px);
+}
+
+.sheet::before {
+  left: calc(var(--frame) - 10px);
+  border-right: 2px solid;
+}
+
+.sheet::after {
+  right: calc(var(--frame) - 10px);
+  border-left: 2px solid;
+}
+
+/* The same sheet as a print: ink on white. */
+.sheet-print {
+  --sheet: oklch(97% 0.012 var(--hue));
+  --text: var(--ink);
+  --text-soft: oklch(43% 0.11 var(--hue));
+  --rule: oklch(34% 0.17 var(--hue) / 0.35);
+  --grid-line: oklch(42% 0.19 var(--hue) / 0.06);
+}
+
+.sheet-print :focus-visible {
+  outline-color: var(--ink);
+}
+
+.sheet > section {
+  margin: 0 var(--frame);
+  padding: clamp(90px, 12vw, 190px) var(--inset);
+}
+
+.sheet > section + section {
+  border-top: 2px solid;
+}
+
+.lead {
+  max-width: 30em;
+  font-size: clamp(1.1875rem, 1.6vw, 1.5rem);
+  line-height: 1.5;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
   padding: 0 1.5rem;
+  border: 2px solid;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
-section {
-  padding: 6rem 0;
-  scroll-margin-top: 4.5rem;
+.button:hover {
+  background: var(--text);
+  color: var(--sheet);
+  border-color: var(--text);
 }
 
-@media (max-width: 640px) {
-  section {
-    padding: 4rem 0;
+.button-accent {
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.button-accent:hover {
+  background: var(--accent-top);
+  color: var(--ink);
+  border-color: var(--accent-top);
+}
+
+@media (max-width: 860px) {
+  :root {
+    --frame: 10px;
+    --gutter: 28px;
   }
-  main {
-    padding: 0 1.25rem;
+
+  .sheet::before,
+  .sheet::after {
+    width: 0;
   }
-  html {
-    font-size: 15px;
+
+  .sheet::before {
+    left: var(--frame);
+  }
+
+  .sheet::after {
+    right: var(--frame);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
   }
 }

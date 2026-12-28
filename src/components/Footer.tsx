@@ -27,45 +27,16 @@ export default function Footer({ config }: { config: SiteConfig }) {
   }, []);
 
   return (
-    <footer className={styles.footer}>
-      <div className={styles.inner}>
-        <div className={styles.top}>
-          <span className={styles.copy}>
-            © {new Date().getFullYear()} {config.name}. {t.footer.rights}
-          </span>
-          <button
-            type="button"
-            className={styles.privacyLink}
-            onClick={() => setOpen(true)}
-          >
-            {t.footer.privacy}
-          </button>
-        </div>
-        <div className={styles.legal}>
-          <a className={styles.legalLink} href={`mailto:${config.email}`}>
-            <span className={styles.legalLabel}>{t.contact.email}</span>{' '}
-            {config.email}
-          </a>
-          {config.phone && (
-            <a className={styles.legalLink} href={`tel:${config.phone.replace(/\s+/g, '')}`}>
-              <span className={styles.legalLabel}>{t.footer.phone}</span>{' '}
-              {config.phone}
-            </a>
-          )}
-          {config.companyTaxId && (
-            <span>
-              <span className={styles.legalLabel}>{t.footer.taxId}</span>{' '}
-              {config.companyTaxId}
-            </span>
-          )}
-          {config.companyRegon && (
-            <span>
-              <span className={styles.legalLabel}>{t.footer.regon}</span>{' '}
-              {config.companyRegon}
-            </span>
-          )}
-        </div>
+    <footer className="sheet sheet-print">
+      <div className={styles.bar}>
+        <span>
+          © {new Date().getFullYear()} {config.name}. {t.footer.rights}
+        </span>
+        <button type="button" className={styles.privacyLink} onClick={() => setOpen(true)}>
+          {t.footer.privacy}
+        </button>
       </div>
+      <div className={styles.end} />
 
       <dialog
         ref={dialogRef}

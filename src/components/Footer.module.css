@@ -1,98 +1,47 @@
-.footer {
-  border-top: 1px solid var(--border);
-  margin-top: 2rem;
-}
-
-.inner {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 1.75rem 1.5rem;
+.bar {
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  font-size: 0.85rem;
-  color: var(--text-dim);
-}
-
-.top {
-  display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
+  gap: 0.625rem 1.875rem;
+  margin: 0 var(--frame);
+  padding: 1rem var(--inset);
+  font-size: 1rem;
+  border: solid;
+  border-width: 2px 0;
 }
 
-.legal {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-dim);
-  letter-spacing: 0.02em;
-}
-
-.legalLabel {
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.7rem;
-  margin-right: 0.15rem;
-}
-
-.legalLink {
-  color: inherit;
-  border-bottom: 1px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.legalLink:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent-edge);
-}
-
-.copy {
-  font-family: var(--font-mono);
-  letter-spacing: 0.02em;
+/* Leaves the bottom edge of the sheet visible under the frame. */
+.end {
+  height: var(--frame);
 }
 
 .privacyLink {
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  border-bottom: 1px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .privacyLink:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent-edge);
+  text-decoration-thickness: 2px;
 }
 
 .dialog {
-  border: none;
-  padding: 0;
-  background: transparent;
-  color: inherit;
-  max-width: min(40rem, calc(100vw - 2rem));
   width: 100%;
+  max-width: min(44rem, calc(100vw - 2rem));
   max-height: calc(100dvh - 4rem);
-  border-radius: var(--radius-lg);
+  margin: auto;
+  color: var(--text);
+  background: var(--sheet);
+  border: 2px solid var(--ink);
 }
 
 .dialog::backdrop {
-  background: color-mix(in oklch, var(--bg) 70%, transparent);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background: oklch(25% 0.13 265 / 0.75);
 }
 
 .dialogInner {
-  background: var(--bg-elev);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
-  max-height: calc(100dvh - 4rem);
-  overflow: hidden;
+  max-height: calc(100dvh - 4rem - 4px);
 }
 
 .dialogHeader {
@@ -100,81 +49,54 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.5rem 1.5rem 1rem;
-  border-bottom: 1px solid var(--border);
+  padding: 1.5rem;
+  border-bottom: 2px solid;
 }
 
 .dialogTitle {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--text);
-  letter-spacing: -0.01em;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1;
 }
 
 .dialogUpdated {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-dim);
-  margin-top: 0.3rem;
-  letter-spacing: 0.05em;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: var(--text-soft);
 }
 
 .closeBtn {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: var(--radius-sm);
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid;
+  transition: background 0.2s, color 0.2s;
 }
 
 .closeBtn:hover {
-  color: var(--text);
-  border-color: var(--accent-edge);
-  background: var(--accent-soft);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .dialogBody {
-  padding: 1.25rem 1.5rem 1.75rem;
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
   overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
 }
 
 .section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+  display: grid;
+  gap: 0.375rem;
 }
 
 .sectionTitle {
-  font-size: 0.78rem;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  color: var(--accent);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 1.1875rem;
+  font-weight: 600;
 }
 
 .sectionBody {
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  line-height: 1.6;
-}
-
-@media (max-width: 520px) {
-  .inner {
-    padding: 1.25rem 1.25rem;
-    font-size: 0.8rem;
-  }
-  .dialogHeader {
-    padding: 1.25rem 1.25rem 0.85rem;
-  }
-  .dialogBody {
-    padding: 1rem 1.25rem 1.5rem;
-  }
+  font-size: 1.0625rem;
 }

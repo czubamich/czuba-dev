@@ -20,7 +20,7 @@ const FALLBACK: SiteConfig = {
   email: 'contact@czuba.dev',
   linkedin: 'michael-czuba-dev',
   photoUrl: '',
-  accentHue: 200,
+  accentHue: 265,
   defaultLanguage: 'pl',
 };
 
