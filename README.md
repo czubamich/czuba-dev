@@ -18,3 +18,9 @@ npm run build
 ```
 
 Wyjście: `dist/`.
+
+## Testy
+
+```sh
+npm test
+```
