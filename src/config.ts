@@ -18,7 +18,7 @@ const FALLBACK: SiteConfig = {
   name: 'Michael Czuba',
   careerStartYear: 2022,
   email: 'contact@czuba.dev',
-  linkedin: 'michael-czub-dev',
+  linkedin: 'michael-czuba-dev',
   photoUrl: '',
   accentHue: 200,
   defaultLanguage: 'pl',
