@@ -95,9 +95,7 @@
       "cloud": "Cloud & DevOps",
       "frontend": "Frontend",
       "ai": "AI & LLM"
-    },
-    "exPca": "ex-GCP PCA",
-    "exPcaTitle": "Google Cloud Professional Cloud Architect (certyfikat wygasł)"
+    }
   },
   "contact": {
     "title": "Kontakt",

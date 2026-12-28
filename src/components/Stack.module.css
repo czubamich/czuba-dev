@@ -40,12 +40,6 @@
   content: ', ';
 }
 
-.items abbr {
-  text-decoration: underline dotted;
-  text-underline-offset: 0.25em;
-  cursor: help;
-}
-
 @media (max-width: 860px) {
   .columns {
     grid-template-columns: 1fr;

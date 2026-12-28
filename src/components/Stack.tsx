@@ -28,15 +28,7 @@ export default function Stack() {
               <h3>{t.stack.groups[key]}</h3>
               <ul className={styles.items}>
                 {stack[key].map((item) => (
-                  <li key={item}>
-                    {item}
-                    {item === 'GCP' && (
-                      <>
-                        {' '}
-                        (<abbr title={t.stack.exPcaTitle}>{t.stack.exPca}</abbr>)
-                      </>
-                    )}
-                  </li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </li>
