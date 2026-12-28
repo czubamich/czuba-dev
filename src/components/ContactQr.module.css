@@ -1,0 +1,45 @@
+.qr {
+  display: flex;
+  gap: 1.75rem;
+  align-items: stretch;
+  padding: 1.625rem 1.875rem 1.625rem var(--inset);
+}
+
+/* Dark on light with clear space around it, or phones will not read it. */
+.qr svg {
+  flex: none;
+  align-self: center;
+  width: clamp(220px, 18.5vw, 290px);
+  fill: var(--ink);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  max-width: 14em;
+}
+
+.side p {
+  font-size: clamp(1.25rem, 1.6vw, 1.5625rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* On a phone the download comes first: nobody can scan their own screen. */
+@media (max-width: 560px) {
+  .qr {
+    flex-direction: column-reverse;
+  }
+
+  .qr svg {
+    align-self: flex-start;
+    width: min(100%, 280px);
+  }
+
+  .side {
+    max-width: none;
+  }
+}

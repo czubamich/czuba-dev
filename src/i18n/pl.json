@@ -7,7 +7,7 @@
     "contact": "Kontakt"
   },
   "hero": {
-    "role": ".NET · Backend · Cloud · AI",
+    "role": ".NET, Backend, Cloud, AI",
     "tagline": "Buduję backend i integracje, które rozwiązują konkretny problem biznesowy. Od architektury po wdrożenie produkcyjne.",
     "location": "Śląsk, PL",
     "yearsExp": {
@@ -17,7 +17,24 @@
       "other": "{n} lat doświadczenia"
     },
     "ctaContact": "Porozmawiajmy",
-    "ctaLinkedin": "LinkedIn"
+    "ctaLinkedin": "LinkedIn",
+    "specialtyLabel": "Specjalność",
+    "experienceLabel": "Doświadczenie",
+    "locationLabel": "Miejsce",
+    "years": {
+      "one": "{n} rok",
+      "few": "{n} lata",
+      "many": "{n} lat",
+      "other": "{n} lat"
+    },
+    "sceneAlt": "Schemat systemu: aplikacja, API, kolejka, model językowy i baza danych",
+    "labels": {
+      "app": "Aplikacja",
+      "api": "API .NET",
+      "queue": "Kolejka",
+      "model": "Model językowy",
+      "database": "Baza"
+    }
   },
   "about": {
     "title": "O mnie",
@@ -62,6 +79,11 @@
         "title": "Wdrożenie",
         "description": "Kod na produkcję, dokumentacja, przekazanie zespołowi. Wsparcie po zakończeniu wg ustaleń."
       }
+    },
+    "dimensions": {
+      "scope": "Zakres",
+      "schedule": "Harmonogram",
+      "cost": "Koszt"
     }
   },
   "stack": {
@@ -73,17 +95,18 @@
       "cloud": "Cloud & DevOps",
       "frontend": "Frontend",
       "ai": "AI & LLM"
-    },
-    "exPca": "ex-GCP PCA",
-    "exPcaTitle": "Google Cloud Professional Cloud Architect (certyfikat wygasł)"
+    }
   },
   "contact": {
     "title": "Kontakt",
     "lead": "Opisz projekt. Odpiszę w 24 h.",
-    "cta": "Napisz e-mail",
     "email": "E-mail",
     "linkedin": "LinkedIn",
-    "github": "GitHub"
+    "github": "GitHub",
+    "drawnBy": "Projektował",
+    "qrHint": "Zeskanuj telefonem i zapisz mnie w kontaktach.",
+    "qrAlt": "Kod QR z wizytówką",
+    "download": "Pobierz wizytówkę"
   },
   "footer": {
     "rights": "Wszystkie prawa zastrzeżone.",

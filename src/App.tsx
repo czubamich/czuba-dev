@@ -26,12 +26,16 @@ export default function App() {
     <I18nProvider defaultLocale={config.defaultLanguage}>
       <Nav />
       <main>
-        <Hero config={config} />
-        <About />
-        <Offer />
-        <Process />
-        <Stack />
-        <Contact config={config} />
+        <div className="sheet">
+          <Hero config={config} />
+          <About config={config} />
+          <Offer />
+          <Process />
+          <Stack />
+        </div>
+        <div className="sheet sheet-print">
+          <Contact config={config} />
+        </div>
       </main>
       <Footer config={config} />
     </I18nProvider>

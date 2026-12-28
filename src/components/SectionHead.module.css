@@ -1,0 +1,13 @@
+.head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 6vw;
+  align-items: end;
+  margin-bottom: clamp(44px, 6vw, 90px);
+}
+
+@media (max-width: 860px) {
+  .head {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.3.0] - 2026-12-28
+
+### Changed
+- Nowy wygląd całej strony: kobaltowy rysunek techniczny z izometrycznymi scenami w każdej sekcji.
+- Własny font (Saira) serwowany z domeny strony.
+- `accentHue` steruje teraz odcieniem całego arkusza, domyślnie 265.
+- Dane firmy przeniesione ze stopki do tabliczki rysunkowej w sekcji kontaktu.
+
+### Added
+- Kod QR z wizytówką vCard i przycisk pobrania pliku `.vcf`.
+- Testy (`npm test`).
+
+### Fixed
+- Adres profilu LinkedIn.
+
 ## [0.2.0] - 2026-04-25
 
 ### Changed
